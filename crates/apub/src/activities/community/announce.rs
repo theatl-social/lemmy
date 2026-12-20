@@ -19,6 +19,7 @@ use crate::{
 use activitypub_federation::{
   config::Data,
   kinds::{activity::AnnounceType, public},
+  protocol::verification::verify_urls_match,
   traits::{ActivityHandler, Actor},
 };
 use lemmy_api_common::context::LemmyContext;
@@ -169,6 +170,7 @@ impl ActivityHandler for AnnounceActivity {
     }
 
     let community = object.community(context).await?;
+    verify_urls_match(community.actor_id.inner(), self.actor.inner())?;
     can_accept_activity_in_community(&Some(community), context).await?;
 
     // verify here in order to avoid fetching the object twice over http
