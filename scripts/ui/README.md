@@ -15,8 +15,8 @@ node scripts/ui/validate-source.mjs /path/to/checked-out-lemmy-ui
 ```
 
 The validator runs from the backend repository root. The UI checkout needs full
-Git tags and recursively initialized submodules. For 0.19.21 its source is
-`7cb4cd8c20f3b2c37e9a0a9797aa9caddd79db58`.
+Git tags and recursively initialized submodules. For 0.19.22 its source is
+`64e9efd1fe9419b998d5f23971b01e8211059479`.
 
 ## Runtime smoke
 
@@ -25,7 +25,7 @@ With locally built images and Docker Compose available:
 ```sh
 LEMMY_SMOKE_BACKEND_IMAGE=your-backend-image \
 LEMMY_SMOKE_UI_IMAGE=your-ui-image \
-LEMMY_SMOKE_VERSION=0.19.21 \
+LEMMY_SMOKE_VERSION=0.19.22 \
 bash scripts/ui/smoke-images.sh
 ```
 
@@ -42,7 +42,7 @@ hydration, login, uploads, federation, or production configuration.
 The HTTP checks can also run against an already-started disposable native stack:
 
 ```sh
-node scripts/ui/smoke.mjs http://127.0.0.1:8536 http://127.0.0.1:1234 0.19.21
+node scripts/ui/smoke.mjs http://127.0.0.1:8536 http://127.0.0.1:1234 0.19.22
 ```
 
 CI exports the backend and UI build results as Docker archives, loads those exact
@@ -120,7 +120,7 @@ including real PostgreSQL, API readiness, SSR and JavaScript assets. The harness
 removed its own test containers and network. Native Linux CI must still pass
 before publication.
 
-The matched 0.19.21 UI Dockerfile installs Corepack explicitly, avoiding the old
+The matched 0.19.22 UI Dockerfile installs Corepack explicitly, avoiding the old
 missing-Corepack assumption. It still uses mutable `node:current-slim` base images,
 unversioned global `node-gyp`/`corepack` installs and OS packages. Pinning UI source
 alone does not make builds reproducible. The real-image gate detects resulting

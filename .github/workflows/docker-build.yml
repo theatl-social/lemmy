@@ -80,7 +80,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: LemmyNet/lemmy-ui
-          ref: 7cb4cd8c20f3b2c37e9a0a9797aa9caddd79db58 # 0.19.21
+          ref: 64e9efd1fe9419b998d5f23971b01e8211059479 # 0.19.22
           fetch-depth: 0
           path: lemmy-ui
           submodules: recursive
